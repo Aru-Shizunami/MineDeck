@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pemilik akun panel MineDeck untuk batas kepemilikan data notifikasi.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID pemilik.", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "description": "Nama tampilan pengguna.", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Waktu pembuatan profil (server timestamp)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Waktu pembaruan profil (server timestamp)." }
+      },
+      "required": ["ownerId", "displayName", "createdAt", "updatedAt"]
+    },
+    "AlertSettings": {
+      "title": "AlertSettings",
+      "description": "Preferensi ambang batas peringatan push notification untuk server Minecraft.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID pemilik.", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "notifyOffline": { "type": "boolean", "description": "Kirim notifikasi saat server mati atau terputus." },
+        "notifyHighCpu": { "type": "boolean", "description": "Kirim notifikasi saat penggunaan CPU melewati ambang." },
+        "cpuThreshold": { "type": "number", "description": "Ambang batas CPU dalam persen (50-99)." },
+        "notifyHighRam": { "type": "boolean", "description": "Kirim notifikasi saat penggunaan RAM melewati ambang." },
+        "ramThreshold": { "type": "number", "description": "Ambang batas RAM dalam persen (50-99)." },
+        "notifyErrors": { "type": "boolean", "description": "Kirim notifikasi saat terjadi error atau crash server." },
+        "notifyPlayerEvents": { "type": "boolean", "description": "Kirim notifikasi saat pemain bergabung atau keluar." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Waktu pembaruan pengaturan (server timestamp)." }
+      },
+      "required": [
+        "ownerId",
+        "notifyOffline",
+        "notifyHighCpu",
+        "cpuThreshold",
+        "notifyHighRam",
+        "ramThreshold",
+        "notifyErrors",
+        "notifyPlayerEvents",
+        "updatedAt"
+      ]
+    },
+    "FcmToken": {
+      "title": "FcmToken",
+      "description": "Token registrasi perangkat Firebase Cloud Messaging (FCM) milik pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID pemilik.", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "token": { "type": "string", "description": "FCM registration token.", "minLength": 16, "maxLength": 512 },
+        "deviceLabel": { "type": "string", "description": "Nama perangkat (contoh: HP Android, Safari iOS).", "minLength": 1, "maxLength": 80 },
+        "platform": { "type": "string", "enum": ["android", "ios", "desktop", "web"], "description": "Platform perangkat." },
+        "enabled": { "type": "boolean", "description": "Status aktif notifikasi untuk perangkat ini." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Waktu pendaftaran perangkat." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Waktu pembaruan token terakhir." }
+      },
+      "required": ["ownerId", "token", "deviceLabel", "platform", "enabled", "createdAt", "updatedAt"]
+    },
+    "AlertRecord": {
+      "title": "AlertRecord",
+      "description": "Riwayat peringatan server Minecraft yang dikirim ke pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID pemilik.", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["offline", "cpu", "ram", "error", "event", "test"], "description": "Kategori peringatan." },
+        "severity": { "type": "string", "enum": ["critical", "warning", "info"], "description": "Tingkat kepentingan peringatan." },
+        "title": { "type": "string", "description": "Judul singkat notifikasi.", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "description": "Isi pesan notifikasi.", "minLength": 1, "maxLength": 400 },
+        "read": { "type": "boolean", "description": "Status sudah dibaca." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Waktu kejadian." }
+      },
+      "required": ["ownerId", "category", "severity", "title", "body", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pemilik akun (akses eksklusif pemilik)."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AlertSettings" },
+      "description": "Preferensi ambang batas notifikasi milik pengguna (dokumen utama: alerts)."
+    },
+    "/users/{userId}/fcmTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/FcmToken" },
+      "description": "Daftar token FCM perangkat terdaftar milik pengguna (privat)."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/AlertRecord" },
+      "description": "Riwayat peringatan push notification milik pengguna."
+    }
+  }
+}

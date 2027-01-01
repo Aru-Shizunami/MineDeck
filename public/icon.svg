@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0B0F14"/>
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="#121821" stroke="#1E293B" stroke-width="6"/>
+  <!-- Isometric emerald cube -->
+  <polygon points="256,112 384,186 256,260 128,186" fill="#34D399"/>
+  <polygon points="128,186 256,260 256,408 128,334" fill="#059669"/>
+  <polygon points="384,186 256,260 256,408 384,334" fill="#10B981"/>
+  <polygon points="256,154 334,199 256,244 178,199" fill="#6EE7B7" opacity="0.5"/>
+</svg>

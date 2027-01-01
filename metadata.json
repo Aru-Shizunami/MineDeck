@@ -1,0 +1,6 @@
+{
+  "name": "MineDeck",
+  "description": "Pantau, nyalakan, matikan, dan kelola server Minecraft self-hosting di laptop Anda secara real-time dan aman langsung dari handphone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
